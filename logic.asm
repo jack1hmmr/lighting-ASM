@@ -82,46 +82,48 @@ loop_row1:
     xor     r12, r12
 
 frame_loop:
-    
     inc     r12
-    test    r12, 0x03               ; Only refresh Row 39 bumps every 4th frame!
+    test    r12, 0x03
     jnz     loop_upwards
-    
-    mov     r10, 3900
 
+    mov     r10, 3900
 loop_row2:
     GET_RAND al
     shl     al, 1
-    add al, 15
+    add     al, 15
     mov     byte [sky + r10], al
-    inc     r10
+    mov     byte [sky + r10 + 1], al
+    mov     byte [sky + r10 + 2], al
+    mov     byte [sky + r10 + 3], al
+    add     r10, 4
     cmp     r10, 4000
     jne     loop_row2
 
 loop_upwards:
-    mov     rbx, 3899
+    mov     rbx, 3897
 
 dome_shape_loop:
     movzx   eax, byte [r13 + rbx + 100]
     add     eax, eax
-    movzx   ecx, byte [r13 + rbx - 1]
-    movzx   edx, byte [r13 + rbx + 1]
+    movzx   ecx, byte [r13 + rbx - 2]
+    movzx   edx, byte [r13 + rbx + 2]
 
     add     eax, ecx
     add     eax, edx
-    add     eax, 2
+    add     eax, 1
     shr     eax, 2
-    
-    GET_RAND dl                     
-    cmp     dl, 5                    
-    sbb     eax, 0                  ; Subtracts 1 only 12.5% of the time
-    jns     ok
-    xor     eax, eax
+
+    cmp     eax, 3
+    jle     ok
+    GET_RAND dl
+    cmp     dl, 5
+    sbb     eax, 0
 ok:
     mov     byte [r13 + rbx], al
 
     dec     rbx
-    jnz     dome_shape_loop
+    cmp     rbx, 1
+    jne     dome_shape_loop
 
     call    render_frame
 
