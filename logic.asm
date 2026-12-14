@@ -91,7 +91,8 @@ frame_loop:
 
 loop_row2:
     GET_RAND al
-    shl     al, 2
+    shl     al, 1
+    add al, 18
     mov     byte [sky + r10], al
     inc     r10
     cmp     r10, 4000
@@ -108,6 +109,7 @@ dome_shape_loop:
 
     add     eax, ecx
     add     eax, edx
+    add     eax, 2
     shr     eax, 2
     
     GET_RAND dl                     
