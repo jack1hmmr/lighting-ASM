@@ -81,9 +81,10 @@ loop_row1:
 
 frame_loop:
     mov     r10, 3900
+
 loop_row2:
     GET_RAND al
-    add     al, 24
+    shl     al, 2
     mov     byte [sky + r10], al
     inc     r10
     cmp     r10, 4000
@@ -101,6 +102,13 @@ dome_shape_loop:
     add     eax, ecx
     add     eax, edx
     shr     eax, 2
+    
+    GET_RAND dl
+    and     dl, 1                   ; Subtract 0 or 1 so domes round off at the top
+    sub     eax, edx
+    jns     ok
+    xor     eax, eax
+ok:
     mov     byte [r13 + rbx], al
 
     dec     rbx
