@@ -92,7 +92,7 @@ frame_loop:
 loop_row2:
     GET_RAND al
     shl     al, 1
-    add al, 18
+    add al, 15
     mov     byte [sky + r10], al
     inc     r10
     cmp     r10, 4000
