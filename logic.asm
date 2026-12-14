@@ -113,7 +113,7 @@ dome_shape_loop:
     shr     eax, 2
     
     GET_RAND dl                     
-    cmp     dl, 2                    
+    cmp     dl, 3                    
     sbb     eax, 0                  ; Subtracts 1 only 12.5% of the time
     jns     ok
     xor     eax, eax
