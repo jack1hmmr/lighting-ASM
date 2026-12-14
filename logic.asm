@@ -113,7 +113,7 @@ dome_shape_loop:
     shr     eax, 2
     
     GET_RAND dl                     
-    cmp     dl, 1                   ; Sets Carry Flag ONLY if DL == 0 
+    cmp     dl, 2                    
     sbb     eax, 0                  ; Subtracts 1 only 12.5% of the time
     jns     ok
     xor     eax, eax
