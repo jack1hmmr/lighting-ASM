@@ -79,7 +79,14 @@ loop_row1:
     cmp     r10, 4100
     jne     loop_row1
 
+    xor     r12, r12
+
 frame_loop:
+    
+    inc     r12
+    test    r12, 0x03               ; Only refresh Row 39 bumps every 4th frame!
+    jnz     loop_upwards
+    
     mov     r10, 3900
 
 loop_row2:
@@ -103,9 +110,9 @@ dome_shape_loop:
     add     eax, edx
     shr     eax, 2
     
-    GET_RAND dl
-    and     dl, 1                   ; Subtract 0 or 1 so domes round off at the top
-    sub     eax, edx
+    GET_RAND dl                     
+    cmp     dl, 1                   ; Sets Carry Flag ONLY if DL == 0 
+    sbb     eax, 0                  ; Subtracts 1 only 12.5% of the time
     jns     ok
     xor     eax, eax
 ok:
